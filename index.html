@@ -1,0 +1,780 @@
+<title>Olloa · 오래 곁에 머무는 따뜻한 돌봄</title>
+<style>
+  :root {
+    --ink: #15131a;
+    --ink-2: #1e1a26;
+    --violet: #2f1e45;
+    --violet-2: #3c2a58;
+    --pink: #f3a6c8;
+    --pink-deep: #c2447c;
+    --lilac: #cfc0e8;
+    --ivory: #f4f0e9;
+    --ivory-2: #ffffff;
+    --charcoal: #26232b;
+
+    --bg: var(--ivory);
+    --bg-band: var(--ivory-2);
+    --surface: #ffffff;
+    --surface-line: #e4dccb;
+    --text: var(--charcoal);
+    --text-soft: #6c6478;
+    --brand: var(--violet);
+    --brand-contrast: var(--ivory);
+    --accent: var(--pink-deep);
+    --accent-soft: var(--pink);
+    --ring-stroke: var(--violet);
+
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif KR", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard,
+      "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--ink);
+      --bg-band: var(--ink-2);
+      --surface: #211c2b;
+      --surface-line: #362c47;
+      --text: #f2ede4;
+      --text-soft: #b6acc4;
+      --brand: var(--lilac);
+      --brand-contrast: var(--ink);
+      --accent: var(--pink);
+      --accent-soft: var(--pink);
+      --ring-stroke: var(--lilac);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--ink);
+    --bg-band: var(--ink-2);
+    --surface: #211c2b;
+    --surface-line: #362c47;
+    --text: #f2ede4;
+    --text-soft: #b6acc4;
+    --brand: var(--lilac);
+    --brand-contrast: var(--ink);
+    --accent: var(--pink);
+    --accent-soft: var(--pink);
+    --ring-stroke: var(--lilac);
+  }
+  :root[data-theme="light"] {
+    --bg: var(--ivory);
+    --bg-band: var(--ivory-2);
+    --surface: #ffffff;
+    --surface-line: #e4dccb;
+    --text: var(--charcoal);
+    --text-soft: #6c6478;
+    --brand: var(--violet);
+    --brand-contrast: var(--ivory);
+    --accent: var(--pink-deep);
+    --accent-soft: var(--pink);
+    --ring-stroke: var(--violet);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--surface-line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .nav-mark {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 21px;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); border-color: var(--accent); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* ---------- HERO (fixed dark "brand film" world) ---------- */
+  .hero {
+    background:
+      radial-gradient(120% 90% at 50% -10%, #2a1c3d 0%, #15131a 62%);
+    color: #f2ede4;
+    padding: 96px 28px 120px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: block;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #cfa8c2;
+    margin-bottom: 46px;
+  }
+
+  .ring-stage {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 36px;
+    width: min(360px, 78vw);
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .ring-stage svg { width: 100%; height: 100%; overflow: visible; }
+  .arc {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 245;
+    stroke-dashoffset: 245;
+    animation: draw 1.6s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  .arc.all { stroke: var(--pink); animation-delay: 0.15s; }
+  .arc.loa { stroke: var(--lilac); animation-delay: 0.55s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .spark {
+    fill: var(--pink);
+    opacity: 0;
+    animation: pop 0.5s ease-out 1.5s forwards;
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+  .ring-labels {
+    position: absolute;
+    inset: 0;
+  }
+  .ring-labels span {
+    position: absolute;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9c8fae;
+  }
+  .ring-labels .l-all { top: 6%; left: 50%; transform: translateX(-50%); color: var(--pink); }
+  .ring-labels .l-loa { bottom: 6%; left: 50%; transform: translateX(-50%); color: var(--lilac); }
+
+  .hero-word {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(56px, 11vw, 108px);
+    letter-spacing: 0.005em;
+    color: #faf6ef;
+    margin: 0 0 22px;
+  }
+  .hero-kr {
+    text-align: center;
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f2ede4;
+    margin: 0 0 20px;
+  }
+  .hero-sub {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 16px;
+    color: #c6bcd3;
+  }
+  .hero-sub b { color: var(--pink); font-weight: 600; }
+
+  .scroll-cue {
+    display: block;
+    text-align: center;
+    margin-top: 64px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a7f99;
+    text-decoration: none;
+  }
+  .scroll-cue:hover { color: var(--pink); }
+
+  /* ---------- generic section ---------- */
+  section { padding: 100px 0; }
+  .band { background: var(--bg-band); border-top: 1px solid var(--surface-line); border-bottom: 1px solid var(--surface-line); }
+
+  .section-head { max-width: 620px; margin: 0 0 52px; }
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 14px;
+  }
+  .section-head p { margin-top: 16px; color: var(--text-soft); font-size: 16.5px; }
+
+  /* ---------- MEANING ---------- */
+  .brand-story {
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 2.4vw, 23px);
+    line-height: 1.85;
+    color: var(--text);
+    max-width: 680px;
+    margin: 0 0 64px;
+  }
+  .brand-story b { color: var(--accent); font-style: italic; font-weight: 600; }
+
+  .meaning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--surface-line);
+    border: 1px solid var(--surface-line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  @media (max-width: 680px) { .meaning-grid { grid-template-columns: 1fr; } }
+  .meaning-card {
+    background: var(--surface);
+    padding: 44px 38px;
+  }
+  .meaning-card .tag {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 40px;
+    margin-bottom: 6px;
+  }
+  .meaning-card.m-all .tag { color: var(--pink-deep); font-family: var(--font-sans); font-style: normal; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  .meaning-card.m-loa .tag { color: var(--brand); }
+  .meaning-card h3 { font-size: 18px; font-weight: 700; margin: 4px 0 12px; }
+  .meaning-card p { color: var(--text-soft); font-size: 15px; }
+
+  .meaning-note {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--text-soft);
+    border-left: 2px solid var(--surface-line);
+    padding-left: 14px;
+  }
+
+  /* ---------- PROMISE / VALUES ---------- */
+  .promise-line {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.6;
+    max-width: 720px;
+    color: var(--brand);
+  }
+  .values-grid {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 880px) { .values-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .values-grid { grid-template-columns: 1fr; } }
+  .value {
+    padding-top: 20px;
+    border-top: 2px solid var(--surface-line);
+  }
+  .value .num { font-size: 11px; letter-spacing: 0.16em; color: var(--accent); font-weight: 700; }
+  .value h4 { margin: 10px 0 8px; font-size: 16.5px; font-weight: 700; }
+  .value p { font-size: 14px; color: var(--text-soft); }
+
+  /* ---------- ORIGIN (dark) ---------- */
+  .origin {
+    background: var(--ink);
+    color: #efe9df;
+  }
+  .origin .eyebrow { color: var(--pink); }
+  .origin-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.85;
+    max-width: 700px;
+    color: #f4f0e9;
+    margin-top: 24px;
+  }
+  .origin-quote .accent { color: var(--pink); }
+  .origin-cite {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #9c8fae;
+    letter-spacing: 0.02em;
+  }
+  .origin-bridge {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid #362c47;
+    font-size: 16px;
+    color: #cfc0e8;
+  }
+
+  /* ---------- PRODUCT ---------- */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .product-layout { grid-template-columns: 1fr; } }
+
+  .diagram-stage svg { width: 100%; height: auto; }
+
+  .product-copy .slogan {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 30px);
+    color: var(--brand);
+    margin: 16px 0 20px;
+  }
+  .product-copy .lede { font-size: 16px; color: var(--text-soft); margin-bottom: 30px; }
+
+  .feature-list { display: grid; gap: 20px; }
+  .feature {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 14px;
+  }
+  .feature .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-soft);
+    margin-top: 8px;
+  }
+  .feature h5 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .feature p { font-size: 14px; color: var(--text-soft); }
+
+  .disclaimer {
+    margin-top: 34px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    opacity: 0.85;
+  }
+
+  /* ---------- VOICE / SLOGAN WALL ---------- */
+  .voice-wall { display: grid; gap: 0; }
+  .voice-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid var(--surface-line);
+  }
+  .voice-row:last-child { border-bottom: 1px solid var(--surface-line); }
+  .voice-row .tag {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .voice-row .phrase {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 2.6vw, 26px);
+    color: var(--text);
+  }
+  @media (max-width: 560px) { .voice-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    background: radial-gradient(120% 140% at 50% 0%, var(--violet-2) 0%, var(--ink) 68%);
+    color: #f4f0e9;
+    text-align: center;
+    padding: 120px 28px;
+  }
+  .cta-headline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(34px, 6vw, 58px);
+    color: #faf6ef;
+  }
+  .cta-sub {
+    max-width: 480px;
+    margin: 22px auto 0;
+    font-size: 16px;
+    color: #cfc0e8;
+  }
+  .cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 1px solid #4a3a60;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    color: var(--pink);
+  }
+  .cta-badge::before { content: "●"; font-size: 8px; color: var(--pink); }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #2a1c3d;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 30px -12px rgba(243, 166, 200, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -12px rgba(243, 166, 200, 0.7);
+  }
+  .cta-button svg { width: 16px; height: 16px; }
+
+  .cta-note {
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: #8a7f99;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 56px 28px 40px;
+    text-align: center;
+  }
+  .foot-mark {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 24px;
+  }
+  .foot-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .foot-family {
+    margin-top: 26px;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    letter-spacing: 0.02em;
+  }
+  .foot-legal {
+    margin-top: 26px;
+    font-size: 11.5px;
+    color: var(--text-soft);
+    opacity: 0.75;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-mark" href="#top">Olloa</a>
+    <ul class="nav-links">
+      <li><a href="#meaning">이름의 의미</a></li>
+      <li><a href="#values">코어 밸류</a></li>
+      <li><a href="#origin">시작한 이유</a></li>
+      <li><a href="#product">멍멍수월래</a></li>
+      <li><a href="#cta">문의</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="hero-eyebrow">Olloa · 올로아</span>
+
+      <div class="ring-stage" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path class="arc all" d="M 20 100 A 80 80 0 0 1 180 100" />
+          <path class="arc loa" d="M 180 100 A 80 80 0 0 1 20 100" />
+          <circle class="spark" cx="180" cy="100" r="3.2" />
+          <circle class="spark" cx="20" cy="100" r="3.2" style="animation-delay:1.65s" />
+        </svg>
+        <div class="ring-labels">
+          <span class="l-all">All</span>
+          <span class="l-loa">loa</span>
+        </div>
+      </div>
+
+      <h1 class="hero-word">Olloa</h1>
+      <p class="hero-kr">오래 곁에 머무는 따뜻한 돌봄</p>
+      <p class="hero-sub">모두를 향한 포용 <b>All</b>과, 길고 풍요로운 삶 <b>loa</b> — 두 마음이 만나 하나의 원이 되었습니다.</p>
+    </div>
+    <a class="scroll-cue" href="#meaning">이름의 의미 보기 ↓</a>
+  </header>
+
+  <!-- MEANING -->
+  <section id="meaning">
+    <div class="wrap reveal">
+      <span class="eyebrow">Brand Meaning</span>
+      <div class="section-head">
+        <h2>왜, 올로아인가요</h2>
+      </div>
+
+      <p class="brand-story">
+        올로아는 반려동물과 보호자가 서로의 곁에 <b>더 오래, 더 편안하게</b> 머물기를 바라는 마음에서 출발한 펫케어 브랜드입니다.
+        기술이 보호자를 대신하는 브랜드가 아니라, 보호자가 잠시 자리를 비운 순간에도 반려동물의 안전과 일상이 다정하게 이어지도록 돕는 브랜드입니다.
+      </p>
+
+      <div class="meaning-grid">
+        <div class="meaning-card m-all">
+          <span class="tag">All</span>
+          <h3>모두를 향한 포용</h3>
+          <p>‘모두’를 떠올리게 하는 All의 포용성. 어떤 노견도, 어떤 몸의 리듬도 소외되지 않도록 — 모든 반려동물이 자기다운 방식으로 머물 수 있는 공간을 생각합니다.</p>
+        </div>
+        <div class="meaning-card m-loa">
+          <span class="tag">loa</span>
+          <h3>길고 풍요로운 삶</h3>
+          <p>길고 풍요로운 삶의 이미지를 담은 loa. 짧은 한순간이 아니라 오래 이어지는 하루하루가, 반려동물과 보호자 모두에게 편안하고 풍요롭기를 바랍니다.</p>
+        </div>
+      </div>
+
+      <p class="meaning-note">※ ‘All + loa’는 실제 언어학적 어원이 아니라, 올로아가 브랜드 철학을 담아 새롭게 부여한 브랜드 의미입니다.</p>
+    </div>
+  </section>
+
+  <!-- PROMISE + VALUES -->
+  <section class="band" id="values">
+    <div class="wrap reveal">
+      <span class="eyebrow">Our Promise</span>
+      <p class="promise-line" style="margin-top:14px;">“반려동물이 자기 리듬대로, 오래 편안하게 살아가도록 돕습니다.”</p>
+
+      <div class="values-grid">
+        <div class="value">
+          <span class="num">01</span>
+          <h4>Gentle Safety</h4>
+          <p>통제보다 안전한 환경을 먼저 설계합니다.</p>
+        </div>
+        <div class="value">
+          <span class="num">02</span>
+          <h4>Quiet Intelligence</h4>
+          <p>불안하게 하는 과도한 알림 대신, 필요한 변화만 조용히 알려드립니다.</p>
+        </div>
+        <div class="value">
+          <span class="num">03</span>
+          <h4>Longer Together</h4>
+          <p>반려동물과 보호자가 더 오래 좋은 시간을 함께하도록 돕습니다.</p>
+        </div>
+        <div class="value">
+          <span class="num">04</span>
+          <h4>Respectful Care</h4>
+          <p>반려동물의 자연스러운 생활 리듬과 보호자의 사생활을 함께 존중합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGIN STORY -->
+  <section class="origin" id="origin">
+    <div class="wrap reveal">
+      <span class="eyebrow">Why We Started</span>
+      <p class="origin-quote">
+        저희 대표는 <span class="accent">4년 전, 노견을 떠나보냈습니다.</span><br>
+        마지막 1~2년은 출근을 포기하고 곁을 지켰지만, 잠깐의 외출도 편안한 잠도 쉽지 않았습니다.
+        넘어지거나 부딪힐까 봐 한시도 눈을 뗄 수 없었고, 결국 할 수 있는 일은 “계속 지켜보는 것”뿐이었습니다.
+      </p>
+      <p class="origin-cite">이건 저희만의 이야기가 아닙니다 — 인지 기능이 저하된 노견을 돌보는 모든 보호자가 마주하는, 구조적인 돌봄의 공백입니다.</p>
+      <p class="origin-bridge">올로아는 그 공백에서 시작했습니다. 그래서 이름 안에 ‘모두에게, 오래, 함께’라는 약속을 담았습니다.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section id="product">
+    <div class="wrap reveal">
+      <span class="eyebrow">멍멍수월래 Home</span>
+      <div class="section-head" style="margin-bottom:56px;">
+        <h2>이름의 약속이, 제품이 되는 곳</h2>
+        <p>올로아의 첫 제품은 노견 순환형 안전 돌봄 하우스, 멍멍수월래입니다.</p>
+      </div>
+
+      <div class="product-layout">
+        <div class="diagram-stage" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <circle cx="160" cy="160" r="132" fill="none" stroke="var(--surface-line)" stroke-width="1.4" />
+            <circle cx="160" cy="160" r="132" fill="none" stroke="var(--ring-stroke)" stroke-width="2.6"
+              stroke-dasharray="10 9" opacity="0.55" />
+            <circle cx="160" cy="160" r="58" fill="var(--accent-soft)" opacity="0.16" />
+            <circle cx="160" cy="160" r="58" fill="none" stroke="var(--accent)" stroke-width="1.6" />
+            <circle cx="160" cy="46" r="6.5" fill="var(--brand)" />
+            <text x="160" y="26" text-anchor="middle" font-size="10.5" letter-spacing="0.06em" fill="var(--text-soft)" font-family="var(--font-sans)">상단 카메라</text>
+            <text x="160" y="164" text-anchor="middle" font-size="10.5" letter-spacing="0.02em" fill="var(--text)" font-family="var(--font-sans)">중앙 휴식존</text>
+            <text x="160" y="300" text-anchor="middle" font-size="10.5" letter-spacing="0.06em" fill="var(--text-soft)" font-family="var(--font-sans)">원형 순환 동선</text>
+          </svg>
+        </div>
+
+        <div class="product-copy">
+          <span class="eyebrow" style="margin-bottom:0;">Slogan</span>
+          <p class="slogan">“노견이 자기 리듬대로<br>안전하게 도는 시간”</p>
+          <p class="lede">가구 틈새, 미끄럼, 충돌 같은 집 안의 위험요소를 줄인 라운드형 공간에서, 노견이 스스로 쉬고 편안히 오가도록 돕는 스마트 돌봄 하우스입니다.</p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <span class="dot"></span>
+              <div>
+                <h5>안전한 순환 동선</h5>
+                <p>모서리 없는 원형 구조로 충돌·미끄럼 같은 위험요인을 줄이도록 설계했습니다.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="dot"></span>
+              <div>
+                <h5>조용한 알림, Olloa Care</h5>
+                <p>평소와 다른 활동 변화가 있을 때만, 꼭 필요한 순간에만 앱으로 알려드립니다.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="dot"></span>
+              <div>
+                <h5>억지로 막지 않는 자유</h5>
+                <p>배회도, 휴식도 자연스러운 리듬 그대로 — 공간이 안전하게 품습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="disclaimer">※ 멍멍수월래는 의료기기가 아니며, 센서와 영상에 기반한 활동 변화 참고 알림을 제공합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE WALL -->
+  <section class="band">
+    <div class="wrap reveal">
+      <span class="eyebrow">Brand Voice</span>
+      <div class="section-head"><h2>이름에서 시작된 말들</h2></div>
+      <div class="voice-wall">
+        <div class="voice-row"><span class="tag">Brand</span><span class="phrase">오래 곁에 머무는 따뜻한 돌봄</span></div>
+        <div class="voice-row"><span class="tag">Product</span><span class="phrase">노견이 자기 리듬대로 안전하게 도는 시간</span></div>
+        <div class="voice-row"><span class="tag">Guardian</span><span class="phrase">보호자의 마음이 잠시 쉬는 시간</span></div>
+        <div class="voice-row"><span class="tag">Campaign</span><span class="phrase">오늘도, 오래 곁에.</span></div>
+        <div class="voice-row"><span class="tag">Tech</span><span class="phrase">일상의 변화를 먼저 알아채는 돌봄</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="wrap">
+      <p class="cta-headline">오늘도, 오래 곁에.</p>
+      <p class="cta-sub">올로아는 지금 첫 제품 ‘멍멍수월래 Home’을 준비하고 있습니다.</p>
+      <span class="cta-badge">베타 체험단 모집 · 2026년 하반기 예정</span>
+      <br>
+      <!-- TODO: hello@olloa.kr 은 임시 주소입니다. 실제 수신 이메일로 교체해주세요. -->
+      <a class="cta-button"
+         href="mailto:hello@olloa.kr?subject=%EC%98%AC%EB%A1%9C%EC%95%84%20%EB%B2%A0%ED%83%80%20%EC%B2%B4%ED%97%98%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%98%AC%EB%A1%9C%EC%95%84%20%EB%B2%A0%ED%83%80%20%EC%B2%B4%ED%97%98%EB%8B%A8%EC%97%90%20%EA%B4%80%EC%8B%AC%EC%9D%B4%20%EC%9E%88%EC%96%B4%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%9D%B4%EB%A6%84%3A%20%0A-%20%EA%B1%B0%EC%A3%BC%EC%A7%80%EC%97%AD%3A%20%0A-%20%EB%B0%98%EB%A0%A4%EA%B2%AC%20%EA%B2%AC%EC%A2%85%2F%EB%82%98%EC%9D%B4%3A%20%0A-%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+        이메일로 관심 등록하기
+      </a>
+      <p class="cta-note">버튼을 누르면 메일 앱이 열리고, 신청 내용이 미리 채워집니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="foot-mark">Olloa</p>
+  <p class="foot-sub">오래 곁에 머무는 따뜻한 돌봄</p>
+  <p class="foot-family">멍멍수월래 Home · 멍멍수월래 Care · Olloa Care</p>
+  <p class="foot-legal">Olloa의 제품은 질환을 진단·치료하는 의료기기가 아니며, 센서와 영상에 기반한 활동 변화 참고 알림을 제공합니다. © 2026 Olloa</p>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
